@@ -1,5 +1,20 @@
 # 🏠 REIA — Real Estate Investment Advisor
 
+**[Live Demo](https://ishank2301.github.io/REIA/)**
+
+The demo runs the financing, rental yield and equity calculations with illustrative city benchmarks. The Streamlit dashboard adds the rule-based property assessment. The separate MLflow and XGBoost training pipeline learns heuristic targets.
+
+Run the browser demo from the repository root with `python -m http.server 8080 --directory demo` and open [localhost:8080](http://localhost:8080). It uses HTML, CSS and JavaScript without a build step, server credentials or uploads. Publish the contents of `demo/` on GitHub Pages.
+
+For the Python 3.11 and Streamlit app, start in a clean virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app/streamlit_app.py
+```
+
+The dashboard requires no environment variables. Training data is separate from the dashboard. The [original AI Studio interface](https://reia-studio.ai.studio/) is independently hosted.
+
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit" />
@@ -11,8 +26,6 @@ A full-stack, data-driven real estate intelligence platform for evaluating India
 
 - Is this property a good investment?
 - What is its likely value after 5 years?
-
-Live Demo: https://reia-studio.ai.studio/
 
 ## Why REIA?
 
@@ -105,8 +118,6 @@ REIA follows a practical ML workflow:
 ## Live App
 
 Open the application here:
-
-https://reia-studio.ai.studio/
 
 ## Quick Start
 
@@ -341,8 +352,6 @@ This project is built for demonstrating the intersection of:
 ## Contact / Project Access
 
 Repository: https://github.com/Ishank2301/REIA
-
-Live App: https://reia-studio.ai.studio/
 
 ---
 

@@ -324,7 +324,7 @@ def calculate_advisory(
 
     # 5. XGBoost / Sigmoid Model Probability
     logit = -3.8 + (rule_score * 1.35) + ((growth - 7.5) * 0.45) + ((amenities_count - 3) * 0.18) - ((price_ratio - 1.0) * 1.5) + ((infra_score - 5) * 0.15)
-    prob = round(min(99.2, max(8.0, (1.0 / (1.0 + math.exp(-logit))) * 100.0)), 1)
+    prob = round(min(99.2, max(8.0, (1.0 / (1.0 + math.exp(min(700.0, -logit)))) * 100.0)), 1)
 
     if rule_score >= 4 or prob >= 68.0:
         verdict = "Good Investment"
@@ -350,7 +350,7 @@ def calculate_advisory(
         cautions.append(f"Muted growth potential: Projected {growth}% CAGR is below metro benchmarks.")
 
     if possession_status == "Ready to Move":
-        positives.append("Immediate occupancy: Zero completion delay, immediate rental yield.")
+        positives.append("Ready for occupancy, subject to inspection and documentation.")
     elif possession_status == "Under Construction":
         cautions.append("Execution delay risk: Under-construction assets carry timeline slippage.")
 
@@ -387,7 +387,7 @@ def fmt_lakhs(val: float) -> str:
 # --- Main App Header ---
 st.markdown("""
 <div class="reia-banner">
-    <div class="reia-badge">ML Pipeline v2.4 • XGBoost Champion</div>
+    <div class="reia-badge">Illustrative scenarios • Rule-based calculator</div>
     <h1 style="margin: 0; font-size: 2rem; font-weight: 800; color: #ffffff;">🏠 REIA: Real Estate Investment Advisor</h1>
     <p style="margin: 0.35rem 0 0 0; color: #cbd5e1; font-size: 0.95rem;">
         Predicting property profitability (Good Investment?) and 5-Year price forecasting for Indian housing listings with MLflow tracking.
@@ -523,7 +523,7 @@ with tabs[0]:
     )
 
     with col_result:
-        st.markdown("### 🎯 Model Evaluation & Projections")
+        st.markdown("### 🎯 Rule evaluation & projections")
 
         # Top Verdict Banner
         if res["verdict"] == "Good Investment":
@@ -543,7 +543,7 @@ with tabs[0]:
         <div class="{verdict_class}">
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
-                    <span style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Model Verdict</span>
+                    <span style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Rule-based assessment</span>
                     <h2 style="margin: 0; color: {headline_color}; font-size: 1.85rem; font-weight: 900;">
                         {icon} {res['verdict']}
                     </h2>
@@ -552,9 +552,9 @@ with tabs[0]:
                     </span>
                 </div>
                 <div style="text-align: right; background: rgba(255,255,255,0.7); padding: 0.5rem 0.85rem; border-radius: 0.5rem;">
-                    <span style="font-size: 0.75rem; color: #64748b; font-weight: 700;">CONFIDENCE</span>
+                    <span style="font-size: 0.75rem; color: #64748b; font-weight: 700;">RULE INDEX</span>
                     <div style="font-size: 1.6rem; font-weight: 900; color: #0f172a;">{res['confidence']}%</div>
-                    <span style="font-size: 0.65rem; color: #94a3b8;">XGBoost AUC 0.998</span>
+                    <span style="font-size: 0.65rem; color: #94a3b8;">Heuristic score, not probability</span>
                 </div>
             </div>
         </div>
@@ -629,14 +629,14 @@ with tabs[0]:
             else:
                 st.caption("No major negative triggers noted.")
 
-        st.info("ℹ️ **Pipeline Assumption Note:** Target growth rates and Good Investment rules represent verified heuristic targets formulated in `src/config.py`. The champion XGBoost models learn and execute this exact composite valuation logic with 97.7% accuracy.")
+        st.info("ℹ️ **Pipeline Assumption Note:** This calculator uses a fixed set of assumptions and rules. The model training pipeline runs separately. These scenarios do not represent investment advice.")
 
 # ==============================================================================
 # TAB 2: PROPERTY EXPLORER
 # ==============================================================================
 with tabs[1]:
     st.subheader("🔍 Pre-Evaluated Indian Housing Listings")
-    st.caption("Interactive property explorer across major metropolitan hubs with real-time model recommendations.")
+    st.caption("Interactive property explorer across major metropolitan hubs with illustrative rule evaluations.")
 
     # Generate or display sample catalog
     sample_catalog = [
@@ -754,7 +754,7 @@ with tabs[3]:
     st.warning("""
     ⚠️ **Crucial Viva / Defense Presentation Notes:**
     The dataset has no historical or future observed prices; target labels are defined via composite heuristic rules in `src/config.py`.
-    The high accuracy (97.7%) and R² (0.998) prove that the machine learning pipeline and feature engineering flawlessly reproduce this verified decision model.
+    These static training results describe how closely the models reproduce heuristic targets. They do not establish future market accuracy.
     """)
 
     b_col1, b_col2 = st.columns(2)
@@ -849,7 +849,7 @@ with tabs[4]:
         st.markdown(f"""
         <div style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); color: #ffffff; padding: 1.5rem; border-radius: 1rem; margin-top: 1rem;">
             <div style="font-size: 0.8rem; font-weight: 700; color: #a5b4fc; text-transform: uppercase;">5-Year Leveraged Wealth Generation</div>
-            <div style="font-size: 2.25rem; font-weight: 900; color: #34d399; margin: 0.25rem 0;">+{roe_5yr}% Return on Equity</div>
+            <div style="font-size: 2.25rem; font-weight: 900; color: #34d399; margin: 0.25rem 0;">{roe_5yr:+.1f}% Return on Equity</div>
             <div style="font-size: 0.95rem; color: #cbd5e1;">Net Capital & Equity Created: <strong>₹{net_wealth/100000.0:.2f} Lakhs</strong></div>
             <hr style="border-color: rgba(255,255,255,0.1); margin: 0.75rem 0;" />
             <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; font-size: 0.75rem;">

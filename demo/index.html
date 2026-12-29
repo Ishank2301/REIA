@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Model a property purchase · REIA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><strong>REIA</strong><a href="https://github.com/Ishank2301/REIA">View source ↗</a></header>
+  <main>
+    <h1>Model a property purchase</h1>
+    <p>Compare a listing with sample city benchmarks, then see what financing and rent could mean for your cash flow over five years.</p>
+    <article>
+      <form id="controls">
+        <div class="fields">
+          <label class="wide">City<select id="city" required></select></label>
+          <label>Price (₹ lakhs)<input type="number" id="price" required value="85" min="1" max="50000" step="any"></label>
+          <label>Area (sq ft)<input type="number" id="area" required value="1050" min="100" max="1000000.0" step="1"></label>
+          <label>Down payment (%)<input type="number" id="down" required value="20" min="1" max="100" step="any"></label>
+          <label>Loan term (years)<input type="number" id="term" required value="20" min="5" max="40" step="1"></label>
+          <label>Interest rate (%)<input type="number" id="rate" required value="8.5" min="0" max="50" step="any"></label>
+          <label>Annual change (%)<input type="number" id="growth" required value="5" min="-100" max="100" step="any"></label>
+          <label>Rent per month (₹)<input type="number" id="rent" required value="28000" min="0" max="10000000" step="1"></label>
+          <label>Upkeep per month (₹)<input type="number" id="cost" required value="3500" min="0" max="10000000" step="1"></label></div>
+        <button>Run scenario →</button>
+      </form>
+      <section aria-live="polite">
+        <h2>Five-year scenario</h2>
+        <div id="results">Loading…</div>
+        <noscript>Please enable JavaScript for this interactive demo.</noscript>
+      </section>
+    </article>
+    <footer>Illustrative scenarios only. Benchmarks are fixed examples from this project. Interest, rent and upkeep stay constant. Excludes vacancy, taxes and transaction costs. No valuation or investment advice.</footer>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
