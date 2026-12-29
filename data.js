@@ -1,0 +1,1 @@
+const data = {"Bengaluru":[88.0,7200],"Mumbai":[165.0,18500],"Delhi NCR":[95.0,7800],"Hyderabad":[82.0,6400],"Pune":[75.0,6200],"Chennai":[78.0,6500],"Kolkata":[62.0,5200],"Ahmedabad":[65.0,4900],"Jaipur":[55.0,4100],"Kochi":[58.0,4600],"Chandigarh Tri-City":[70.0,5500],"Lucknow":[52.0,3900],"Indore":[54.0,4000],"Goa":[85.0,8200]};
