@@ -1,6 +1,18 @@
 # 🏠 REIA — Real Estate Investment Advisor
 
-**[Live Demo](https://ishank2301.github.io/REIA/)**
+**[Live application](https://ishank-real-estate-analysis.vercel.app/)** · [API and database health](https://ishank-real-estate-analysis.vercel.app/api/health)
+
+Server-side property scenario calculations use your entries. The previous sample city medians are excluded. This release does not serve the ML training pipeline. Set DATABASE_URL to the Neon connection string over TLS. Server startup creates the required table. Use independent deployments and storage for testing. Only daily request counts are stored. Financial form entries are processed in memory.
+
+## Full-stack setup
+
+Use Python 3.12. From `hosted/`, run `python -m pip install -r requirements.txt uvicorn`, then `python -m uvicorn main:app --no-access-log`. Deploy only the prepared `hosted/` directory. The FastAPI client and API use the same origin. Keep credentials outside Git.
+
+## Earlier static edition and development notes
+
+The original Pages site is separate from the production service linked above.
+
+**[Static version](https://ishank2301.github.io/REIA/)**
 
 The demo runs the financing, rental yield and equity calculations with illustrative city benchmarks. The Streamlit dashboard adds the rule-based property assessment. The separate MLflow and XGBoost training pipeline learns heuristic targets.
 

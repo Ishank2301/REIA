@@ -1,0 +1,1 @@
+{"framework": "fastapi", "functions": {"main.py": {"includeFiles": "{index.html,app.js,style.css}"}}}
