@@ -1,6 +1,6 @@
 # 🏠 REIA — Real Estate Investment Advisor
 
-**[Live application](https://ishank-real-estate-analysis.vercel.app/)** · [API and database health](https://ishank-real-estate-analysis.vercel.app/api/health)
+**[Live Demo](https://ishank-real-estate-analysis.vercel.app/)** · [API and database health](https://ishank-real-estate-analysis.vercel.app/api/health)
 
 Server-side property scenario calculations use your entries. The previous sample city medians are excluded. This release does not serve the ML training pipeline. Set DATABASE_URL to the Neon connection string over TLS. Server startup creates the required table. Use independent deployments and storage for testing. Only daily request counts are stored. Financial form entries are processed in memory.
 
