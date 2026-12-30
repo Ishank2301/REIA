@@ -12,7 +12,7 @@ Use Python 3.12. From `hosted/`, run `python -m pip install -r requirements.txt 
 
 The original Pages site is separate from the production service linked above.
 
-**[Static version](https://ishank2301.github.io/REIA/)**
+**Local offline edition**
 
 The demo runs the financing, rental yield and equity calculations with illustrative city benchmarks. The Streamlit dashboard adds the rule-based property assessment. The separate MLflow and XGBoost training pipeline learns heuristic targets.
 
