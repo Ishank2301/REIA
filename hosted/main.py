@@ -1,5 +1,4 @@
 import os
-import math
 from pathlib import Path
 
 import psycopg
@@ -36,7 +35,7 @@ def health():
         with database() as db:
             db.execute("SELECT 1 FROM requests_by_day LIMIT 1")
         return {"status": "ok", "database": "connected"}
-    except psycopg.Error:
+    except (psycopg.Error, KeyError):
         raise HTTPException(503, "Database unavailable") from None
 
 
@@ -50,13 +49,34 @@ def count_run():
 
 @app.on_event("startup")
 def schema():
+    try:
+        initialize_counter()
+    except (psycopg.Error, KeyError):
+        # Keep the service available to report a retryable outage.
+        pass
+
+
+def initialize_counter():
     with database() as db:
         db.execute("SELECT pg_advisory_xact_lock(597012)")
         db.execute("CREATE TABLE IF NOT EXISTS requests_by_day(day date PRIMARY KEY,runs bigint NOT NULL)")
 
 
+def record_calculation():
+    try:
+        return count_run()
+    except (psycopg.Error, KeyError):
+        raise HTTPException(503, "Counter unavailable. Please retry.", headers={"Retry-After": "5"}) from None
+
+
 def currency(value):
     return f"₹{value:,.2f}"
+
+
+if __package__:
+    from .finance import scenario
+else:
+    from finance import scenario
 
 
 class Purchase(BaseModel):
@@ -72,19 +92,11 @@ class Purchase(BaseModel):
 
 @app.post("/api/calculate")
 def calculate(data: Purchase):
-    price = data.price * 100000
-    deposit = price * data.down / 100
-    principal = price - deposit
-    rate = data.rate / 1200
-    term = data.term * 12
-    factor = -math.expm1(-term * math.log1p(rate))/rate if rate else term
-    payment = principal / factor
-    net = data.rent - data.cost - payment
-    balance = principal
-    for month in range(60):
-        balance = max(0, balance * (1+rate)-payment)
-    future = price * (1+data.growth/100)**5
-    gain = future-balance-deposit+net*60
+    price, payment, net, balance, future, gain = scenario(
+        price_lakh=data.price, down_percent=data.down, annual_percent=data.rate,
+        term_months=data.term * 12, growth_percent=data.growth,
+        monthly_rent_rupees=data.rent, monthly_cost_rupees=data.cost,
+    )
     return {"rows": [
         ("Listing per sq ft", currency(price/data.area)),
         ("Monthly EMI", currency(payment)),
@@ -93,4 +105,4 @@ def calculate(data: Purchase):
         ("Year 5 property value", currency(future)),
         ("Year 5 debt", currency(balance)),
         ("Net change after 5 years", currency(gain))
-    ], "runs": count_run()}
+    ], "runs": record_calculation()}
