@@ -8,15 +8,24 @@ Server-side property scenario calculations use your entries. The previous sample
 
 Use Python 3.12. From `hosted/`, run `python -m pip install -r requirements.txt uvicorn`, then `python -m uvicorn main:app --no-access-log`. Deploy only the prepared `hosted/` directory. The FastAPI client and API use the same origin. Keep credentials outside Git.
 
+## Next-stage engineering plan
+
+[Engineering roadmap](ROADMAP.md) · Planned work and release criteria
+
+1. **Hardening.** Check five-year debt, all-cash purchases and negative cash flow against independent calculations.
+2. **Infrastructure and CI/CD.** Run the calculator and isolated PostgreSQL in Compose. Gate Vercel promotion on a migration and a browser calculation.
+3. **Observability and benchmarks.** Measure calculation latency, counter failures and numerical drift without retaining property details.
+4. **Feature expansion.** Compare vacancy, expense and growth scenarios with transparent assumptions.
+
 ## Earlier static edition and development notes
 
-The original Pages site is separate from the production service linked above.
+The Pages address redirects to the hosted service. Run the offline edition locally using the instructions below.
 
 **Local offline edition**
 
 The demo runs the financing, rental yield and equity calculations with illustrative city benchmarks. The Streamlit dashboard adds the rule-based property assessment. The separate MLflow and XGBoost training pipeline learns heuristic targets.
 
-Run the browser demo from the repository root with `python -m http.server 8080 --directory demo` and open [localhost:8080](http://localhost:8080). It uses HTML, CSS and JavaScript without a build step, server credentials or uploads. Publish the contents of `demo/` on GitHub Pages.
+Run the browser demo from the repository root with `python -m http.server 8080 --directory demo` and open [localhost:8080](http://localhost:8080). It uses HTML, CSS and JavaScript without a build step, server credentials or uploads.
 
 For the Python 3.11 and Streamlit app, start in a clean virtual environment.
 
@@ -127,10 +136,6 @@ REIA follows a practical ML workflow:
 - Matplotlib / Plotting utilities
 - SQLite for local tracking
 
-## Live App
-
-Open the application here:
-
 ## Quick Start
 
 ### 1. Clone the repository
@@ -224,6 +229,8 @@ In addition to raw performance, the app provides model interpretability through:
 
 ## Repository Structure
 
+The training runs generate local data, model and tracking files. The `hosted/` directory contains the independent FastAPI calculator.
+
 ```text
 REIA/
 ├── app/
@@ -242,8 +249,7 @@ REIA/
 │   ├── download_data.py
 │   ├── eda.py
 │   ├── features.py
-│   ├── train.py
-│   └── utils.py
+│   └── train.py
 ├── app_sample.csv
 ├── HOW_TO_RUN.md
 ├── README.md
