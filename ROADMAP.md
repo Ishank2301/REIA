@@ -8,11 +8,13 @@ The following work is planned. Complete each phase’s acceptance checks before 
 
 ## Phase 1 · Immediate hardening and technical debt
 
-- [ ] Extract pure payment, balance and cash-flow functions from `hosted/main.py`. Give rupees, lakh, months and percentage inputs explicit names. Retain full precision until display.
-- [ ] Test five-year terms at zero interest, 100% down payment, a full loss of property value and costs exceeding rent. Compare month 60 with an independent amortization schedule.
-- [ ] Handle a failed `count_run()` write explicitly. Show a retryable error in `hosted/app.js` and prevent late responses from overwriting a newer calculation.
+- [x] Extract pure payment, balance and cash-flow functions from `hosted/main.py`. Give rupees, lakh, months and percentage inputs explicit names. Retain full precision until display.
+- [x] Test five-year terms at zero interest, 100% down payment, a full loss of property value and costs exceeding rent. Compare month 60 with an independent amortization schedule.
+- [x] Handle a failed `count_run()` write explicitly. Show a retryable error in `hosted/app.js` and prevent late responses from overwriting a newer calculation.
 
 **Acceptance** A ₹12 lakh purchase with half down over five years at zero interest returns ₹10,000 per month and zero final debt. Invalid fields return 422. A disconnected counter produces a controlled response.
+
+**Phase 1 verification** — Separated the property calculations from HTTP, tested zero-interest and loss scenarios and made counter failures retryable. 3 tests, release build and live API checks.
 
 ## Phase 2 · Production infrastructure and CI/CD
 
