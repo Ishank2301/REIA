@@ -11,7 +11,9 @@ root = Path(__file__).resolve().parent
 
 
 def database():
-    return psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=10, prepare_threshold=None)
+    # Never fall back to a shared integration credential in Vercel previews.
+    key = "COUNTER_DATABASE_URL" if os.getenv("VERCEL_ENV") or os.getenv("COUNTER_DATABASE_URL") else "DATABASE_URL"
+    return psycopg.connect(os.environ[key], connect_timeout=10, prepare_threshold=None)
 
 
 @app.get("/")
@@ -45,21 +47,6 @@ def count_run():
         row = db.execute("""INSERT INTO requests_by_day(day,runs) VALUES ((now() at time zone 'UTC')::date,1)
             ON CONFLICT(day) DO UPDATE SET runs=requests_by_day.runs+1 RETURNING runs""").fetchone()
         return row[0]
-
-
-@app.on_event("startup")
-def schema():
-    try:
-        initialize_counter()
-    except (psycopg.Error, KeyError):
-        # Keep the service available to report a retryable outage.
-        pass
-
-
-def initialize_counter():
-    with database() as db:
-        db.execute("SELECT pg_advisory_xact_lock(597012)")
-        db.execute("CREATE TABLE IF NOT EXISTS requests_by_day(day date PRIMARY KEY,runs bigint NOT NULL)")
 
 
 def record_calculation():
