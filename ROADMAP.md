@@ -18,11 +18,17 @@ The following work is planned. Complete each phase’s acceptance checks before 
 
 ## Phase 2 · Production infrastructure and CI/CD
 
-- [ ] Move creation of `requests_by_day` into a versioned migration. Give development, preview and production separate databases and restrict the application role to counter operations.
-- [ ] Build a multi-stage Dockerfile using `hosted/requirements.txt` in a wheel builder. Run FastAPI as a non-root user. Add `docker-compose.yml` with a health-checked PostgreSQL service, migration and API.
-- [ ] Add GitHub Actions for Ruff, unit and integration tests, an image build and a mobile form check. Publish only `hosted/` to Vercel. Keep the previous deployment compatible with the migrated counter schema.
+- [x] Move creation of `requests_by_day` into a versioned migration. Give development, preview and production separate databases and restrict the application role to counter operations.
+- [x] Build a multi-stage Dockerfile using `hosted/requirements.txt` in a wheel builder. Run FastAPI as a non-root user. Add `docker-compose.yml` with a health-checked PostgreSQL service, migration and API.
+- [x] Add GitHub Actions for Ruff, unit and integration tests, an image build and a mobile form check. Publish only `hosted/` to Vercel. Keep the previous deployment compatible with the migrated counter schema.
 
 **Acceptance** Starting Compose on an empty volume and restarting it retain a single UTC counter row. Verify `GET /api/health` and `POST /api/calculate` in preview, then rehearse reverting the application.
+
+**Phase 2 verification**
+
+Compose exercised the mobile form and restarted the API with one daily counter row. The protected preview and production passed health and calculation checks with scoped counter roles. Rehearse rollback on a disposable database before relying on the recovery path.
+
+The release used the Vercel CLI. The optional Actions deployment job still needs repository settings and a production token.
 
 ## Phase 3 · Observability and benchmarking
 
